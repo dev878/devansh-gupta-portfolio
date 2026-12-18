@@ -569,23 +569,18 @@
   const RESUME_OPTIONS = [
     {
       role: 'Data Scientist',
-      focus: 'ML Modeling · NLP · Predictive Analytics',
+      focus: 'ML Modeling · EDA · Streamlit & Power BI',
       href: 'assets/Devansh_Gupta_Data_Scientist_2027.pdf'
     },
     {
       role: 'Data Engineer',
-      focus: 'ETL Pipelines · SQL · Fabric & AWS S3',
+      focus: 'ETL Pipelines · 3NF SQL · Fabric & AWS S3',
       href: 'assets/Devansh_Gupta_Data_Engineer_2027.pdf'
     },
     {
       role: 'Software Engineer',
-      focus: 'Backend & Frontend · REST APIs · React',
+      focus: 'Python · C++ · REST APIs · MySQL & DSA',
       href: 'assets/Devansh_Gupta_Software_Engineer_2027.pdf'
-    },
-    {
-      role: 'Combined (DE · DS · SDE)',
-      focus: 'All-in-one overview across Data, AI & Engineering',
-      href: 'assets/Devansh_Gupta_DE_DS_SDE_Resume.pdf'
     }
   ];
 
