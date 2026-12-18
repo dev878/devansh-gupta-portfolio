@@ -789,7 +789,7 @@
   });
 
   // =========================================================================
-  // 8. Copy Email (#copy-email-btn) & Live Jaipur IST Clock (#ist-clock)
+  // 8. Copy Email (#copy-email-btn) & Auto Visitor Local Clock (#ist-clock)
   // =========================================================================
   const copyEmailBtn = document.getElementById('copy-email-btn');
   const EMAIL_ADDRESS = 'devansh.gupta176@gmail.com';
@@ -840,22 +840,66 @@
     });
   }
 
+  const localTimeLabelEl = document.getElementById('local-time-label');
   const istClockEl = document.getElementById('ist-clock');
   if (istClockEl) {
-    const istFormatter = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Asia/Kolkata',
+    const resolvedTimeZone = (() => {
+      try {
+        return Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      } catch (_err) {
+        return '';
+      }
+    })();
+
+    const TIMEZONE_REGION_LABELS = {
+      'Asia/Kolkata': 'India',
+      'Asia/Calcutta': 'India',
+      'Asia/Katmandu': 'Kathmandu',
+      'America/Argentina/Buenos_Aires': 'Buenos Aires',
+      'America/Indiana/Indianapolis': 'Indianapolis'
+    };
+
+    function formatLocationLabel(tz) {
+      if (!tz || tz === 'UTC' || tz === 'Etc/UTC') return 'Local Time';
+      if (TIMEZONE_REGION_LABELS[tz]) {
+        return `${TIMEZONE_REGION_LABELS[tz]} Local Time`;
+      }
+      const rawSegment = tz.split('/').pop();
+      if (!rawSegment) return 'Local Time';
+      return `${rawSegment.replace(/_/g, ' ')} Local Time`;
+    }
+
+    if (localTimeLabelEl) {
+      localTimeLabelEl.textContent = formatLocationLabel(resolvedTimeZone);
+    }
+
+    const isIndiaTz =
+      resolvedTimeZone === 'Asia/Kolkata' || resolvedTimeZone === 'Asia/Calcutta';
+    const clockLocale = isIndiaTz ? 'en-IN' : undefined;
+    const baseClockOptions = {
       hour: '2-digit',
       minute: '2-digit',
       second: '2-digit',
-      hourCycle: 'h23'
-    });
+      hourCycle: 'h23',
+      timeZoneName: 'short'
+    };
 
-    function updateISTClock() {
-      istClockEl.textContent = `${istFormatter.format(new Date())} IST`;
+    let localClockFormatter;
+    try {
+      const options = resolvedTimeZone
+        ? { ...baseClockOptions, timeZone: resolvedTimeZone }
+        : baseClockOptions;
+      localClockFormatter = new Intl.DateTimeFormat(clockLocale, options);
+    } catch (_err) {
+      localClockFormatter = new Intl.DateTimeFormat(undefined, baseClockOptions);
     }
 
-    updateISTClock();
-    window.setInterval(updateISTClock, 1000);
+    function updateLocalClock() {
+      istClockEl.textContent = localClockFormatter.format(new Date());
+    }
+
+    updateLocalClock();
+    window.setInterval(updateLocalClock, 1000);
   }
 
   // =========================================================================
