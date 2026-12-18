@@ -1247,11 +1247,6 @@ button {
   border-top: 1px solid var(--hairline);
 }
 
-.resume-drawer-intro {
-  color: var(--ink-muted);
-  font-size: 0.9375rem;
-}
-
 .resume-option-list {
   display: flex;
   flex-direction: column;

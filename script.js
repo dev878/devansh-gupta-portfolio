@@ -598,8 +598,11 @@
           ? document.activeElement
           : null;
 
-    if (projectTitleEl) projectTitleEl.textContent = 'Resumes by Role';
-    if (projectMetaEl) projectMetaEl.textContent = 'SELECT TARGET TRACK · A4 PDF';
+    if (projectTitleEl) projectTitleEl.textContent = 'Resumes';
+    if (projectMetaEl) {
+      projectMetaEl.textContent = '';
+      projectMetaEl.hidden = true;
+    }
     if (projectGithubEl) {
       projectGithubEl.hidden = true;
     }
@@ -609,11 +612,6 @@
 
     if (projectBodyEl) {
       projectBodyEl.replaceChildren();
-
-      const intro = document.createElement('p');
-      intro.className = 'resume-drawer-intro';
-      intro.textContent = 'Select the tailored one-page resume matching the role you are hiring for:';
-      projectBodyEl.appendChild(intro);
 
       const list = document.createElement('div');
       list.className = 'resume-option-list';
@@ -684,7 +682,10 @@
           : null;
 
     if (projectTitleEl) projectTitleEl.textContent = project.title;
-    if (projectMetaEl) projectMetaEl.textContent = project.meta;
+    if (projectMetaEl) {
+      projectMetaEl.hidden = false;
+      projectMetaEl.textContent = project.meta;
+    }
     if (projectGithubEl) {
       projectGithubEl.hidden = false;
       const safeHref = isSafeExternalUrl(project.github)
