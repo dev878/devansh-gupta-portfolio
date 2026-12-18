@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-src 'none'; media-src 'none'; worker-src 'none'; object-src 'self'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Devansh Gupta — AI, Software & Interface Builder. Final-year B.Tech (AI & Data Science) at PIET Jaipur.">
+  <title>Devansh Gupta — AI, Software &amp; Interface Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Scroll Ruler -->
+  <div id="scroll-ruler" class="scroll-ruler" aria-hidden="true">
+    <div class="ruler-ticks"></div>
+    <div class="ruler-thumb"></div>
+  </div>
+
+  <!-- Floating Magnetic Menu Trigger -->
+  <button
+    type="button"
+    id="floating-menu-btn"
+    class="floating-menu-btn magnetic-btn"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+    aria-controls="nav-drawer"
+  >
+    <span class="menu-bars" aria-hidden="true">
+      <span></span>
+      <span></span>
+    </span>
+    <span class="sr-only">Menu</span>
+  </button>
+
+  <!-- Navigation Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside
+    id="nav-drawer"
+    class="nav-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Site navigation"
+    aria-hidden="true"
+  >
+    <div class="nav-drawer-head">
+      <span class="drawer-eyebrow">Navigation</span>
+      <button type="button" id="drawer-close" class="drawer-close-btn magnetic-btn" aria-label="Close navigation menu">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="nav-drawer-links" aria-label="Drawer navigation">
+      <a href="#work" class="drawer-link"><span>Work</span><span class="drawer-index">01</span></a>
+      <a href="#about" class="drawer-link"><span>About</span><span class="drawer-index">02</span></a>
+      <a href="#experience" class="drawer-link"><span>Experience</span><span class="drawer-index">03</span></a>
+      <a href="#contact" class="drawer-link"><span>Contact</span><span class="drawer-index">04</span></a>
+      <a href="assets/Devansh_Gupta_Resume.pdf" target="_blank" rel="noopener noreferrer" class="drawer-link"><span>Resume</span><span class="drawer-index">PDF</span></a>
+    </nav>
+
+    <div class="nav-drawer-foot">
+      <span class="drawer-eyebrow">Links</span>
+      <div class="nav-drawer-socials">
+        <a href="https://github.com/dev878" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/devansh-gupta-323a2b278" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:devansh.gupta176@gmail.com">Email</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Floating View Cursor -->
+  <div id="view-cursor" class="view-cursor" aria-hidden="true">
+    <span class="view-cursor-inner">View</span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="hero-topbar">
+      <a href="#top" class="hero-brand">&copy; Devansh Gupta</a>
+      <nav class="hero-nav" aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="assets/Devansh_Gupta_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+      </nav>
+    </div>
+
+    <div class="hero-mid">
+      <div class="hero-location">
+        <span class="location-pill">
+          <svg class="location-globe" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.35"/>
+            <ellipse cx="12" cy="12" rx="4.2" ry="9.5" stroke="currentColor" stroke-width="1.35"/>
+            <path d="M2.5 12H21.5" stroke="currentColor" stroke-width="1.35"/>
+          </svg>
+          <span>Jaipur, India</span>
+        </span>
+      </div>
+
+      <div class="hero-role">
+        <span class="hero-arrow" aria-hidden="true">&#8600;</span>
+        <h1>AI, Software &amp;<br>Interface Builder</h1>
+      </div>
+    </div>
+
+    <div class="hero-marquee-wrap" aria-label="Devansh Gupta">
+      <div id="hero-marquee" class="hero-marquee">
+        <div class="marquee-track">
+          <span>Devansh Gupta &mdash;&nbsp;</span>
+          <span>Devansh Gupta &mdash;&nbsp;</span>
+          <span aria-hidden="true">Devansh Gupta &mdash;&nbsp;</span>
+          <span aria-hidden="true">Devansh Gupta &mdash;&nbsp;</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- INTRO SPLIT -->
+    <section class="intro-section" id="about" aria-labelledby="intro-heading">
+      <div class="container intro-grid">
+        <div class="intro-lead">
+          <h2 id="intro-heading">
+            Building software, applied ML systems, and interfaces that feel effortless.
+          </h2>
+        </div>
+
+        <div class="intro-side">
+          <p class="intro-bio">
+            I am a final-year B.Tech (AI &amp; Data Science) student at PIET Jaipur focused on software engineering, machine learning pipelines, and clean web interfaces. My work bridges relational PostgreSQL architectures, REST APIs, and restrained front-end execution.
+          </p>
+          <div class="intro-cta-wrap">
+            <a href="#experience" class="circle-btn circle-btn-dark magnetic-btn">About me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK -->
+    <section class="work-section" id="work" aria-labelledby="selected-work-heading">
+      <div class="container">
+        <div class="section-eyebrow-row">
+          <span id="selected-work-heading" class="eyebrow">Selected Work</span>
+          <span class="eyebrow-mono">2025 &ndash; 2026</span>
+        </div>
+
+        <!-- 2-Up Editorial Flagship Cards -->
+        <div class="flagship-grid">
+          <article
+            class="flagship-card open-project"
+            data-project="blood-donor"
+            tabindex="0"
+            role="button"
+            aria-label="Open project details for AI Blood Donor Platform"
+          >
+            <div class="flagship-thumb">
+              <svg viewBox="0 0 640 480" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="640" height="480" fill="#F3F4F6"/>
+                <!-- Subtle Architectural Grid -->
+                <path d="M160 0V480M320 0V480M480 0V480M0 120H640M0 240H640M0 360H640" stroke="#E2E4E9" stroke-width="1"/>
+                <!-- Relational Compatibility Rings -->
+                <circle cx="320" cy="240" r="144" stroke="#CFD3DC" stroke-width="1.25"/>
+                <circle cx="320" cy="240" r="92" stroke="#1C1D20" stroke-width="1.25" stroke-dasharray="4 6"/>
+                <!-- Directional Match Vectors -->
+                <path d="M160 152L320 240L480 168" stroke="#1C1D20" stroke-width="1.5"/>
+                <path d="M192 336L320 240L448 320" stroke="#999D9E" stroke-width="1.25"/>
+                <!-- Donor / Recipient Nodes -->
+                <circle cx="160" cy="152" r="7" fill="#FFFFFF" stroke="#1C1D20" stroke-width="2"/>
+                <circle cx="480" cy="168" r="7" fill="#FFFFFF" stroke="#1C1D20" stroke-width="2"/>
+                <circle cx="192" cy="336" r="6" fill="#FFFFFF" stroke="#6B6E75" stroke-width="1.75"/>
+                <circle cx="448" cy="320" r="6" fill="#FFFFFF" stroke="#6B6E75" stroke-width="1.75"/>
+                <!-- Signature Cobalt Active Match Node -->
+                <circle cx="320" cy="240" r="18" fill="#455CE9" fill-opacity="0.12"/>
+                <circle cx="320" cy="240" r="8" fill="#455CE9"/>
+                <!-- Specimen Label -->
+                <text x="36" y="44" fill="#6B6E75" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">01 / RELATIONAL MATCHING</text>
+                <text x="536" y="444" fill="#6B6E75" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1">POSTGRESQL</text>
+              </svg>
+            </div>
+            <div class="flagship-meta">
+              <h3>AI Blood Donor Platform</h3>
+              <div class="flagship-sub">
+                <span>Full-Stack Web &amp; Form UX</span>
+                <span class="mono-year">2026</span>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="flagship-card open-project"
+            data-project="expense-analyzer"
+            tabindex="0"
+            role="button"
+            aria-label="Open project details for Smart Expense Analyzer"
+          >
+            <div class="flagship-thumb">
+              <svg viewBox="0 0 640 480" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="640" height="480" fill="#F3F4F6"/>
+                <!-- Coordinate Baseline -->
+                <path d="M88 392H552M88 88V392" stroke="#CFD3DC" stroke-width="1.25"/>
+                <path d="M88 290H552M88 188H552M242 88V392M396 88V392" stroke="#E2E4E9" stroke-width="1"/>
+                <!-- Convex Cluster Boundaries -->
+                <polygon points="156,312 224,254 272,298 214,352" fill="#1C1D20" fill-opacity="0.04" stroke="#999D9E" stroke-width="1.25"/>
+                <polygon points="318,194 402,138 468,186 426,258 344,248" fill="#455CE9" fill-opacity="0.07" stroke="#455CE9" stroke-width="1.5"/>
+                <!-- Cluster Points -->
+                <circle cx="188" cy="306" r="4.5" fill="#1C1D20"/>
+                <circle cx="222" cy="284" r="4.5" fill="#1C1D20"/>
+                <circle cx="244" cy="316" r="4.5" fill="#1C1D20"/>
+                <circle cx="208" cy="328" r="4.5" fill="#6B6E75"/>
+                <circle cx="358" cy="202" r="4.5" fill="#1C1D20"/>
+                <circle cx="394" cy="176" r="4.5" fill="#1C1D20"/>
+                <circle cx="430" cy="196" r="4.5" fill="#1C1D20"/>
+                <circle cx="408" cy="228" r="4.5" fill="#1C1D20"/>
+                <!-- Centroid & Anomaly Vector -->
+                <circle cx="396" cy="198" r="14" stroke="#455CE9" stroke-width="1.5"/>
+                <circle cx="396" cy="198" r="5" fill="#455CE9"/>
+                <path d="M396 198L504 124" stroke="#455CE9" stroke-width="1.25" stroke-dasharray="4 4"/>
+                <circle cx="504" cy="124" r="6" fill="#FFFFFF" stroke="#455CE9" stroke-width="2"/>
+                <!-- Specimen Label -->
+                <text x="36" y="44" fill="#6B6E75" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">02 / K-MEANS &amp; ANOMALY</text>
+                <text x="536" y="444" fill="#6B6E75" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1">SCIKIT-LEARN</text>
+              </svg>
+            </div>
+            <div class="flagship-meta">
+              <h3>Smart Expense Analyzer</h3>
+              <div class="flagship-sub">
+                <span>ML Categorization &amp; Analytics UI</span>
+                <span class="mono-year">2026</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- All Work Hairline Index -->
+        <div class="all-work-block">
+          <div class="all-work-header">
+            <h2 class="all-work-title">All Work</h2>
+            <div class="filter-pills" role="group" aria-label="Filter projects by category">
+              <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-pill" data-filter="fullstack" aria-pressed="false">Full-Stack <sup>2</sup></button>
+              <button type="button" class="filter-pill" data-filter="ai-data" aria-pressed="false">AI &amp; Data <sup>2</sup></button>
+            </div>
+          </div>
+
+          <div class="work-table-head" aria-hidden="true">
+            <span>Project</span>
+            <span>Discipline</span>
+            <span>Year</span>
+          </div>
+
+          <div class="work-list">
+            <article
+              class="work-row open-project"
+              data-category="fullstack"
+              data-project="blood-donor"
+              tabindex="0"
+              role="button"
+              aria-label="Open project details for AI Blood Donor Platform"
+            >
+              <h3 class="work-row-title scramble-title">AI Blood Donor Platform</h3>
+              <span class="work-row-role">Full-Stack Web &amp; Form UX</span>
+              <span class="work-row-year">2026</span>
+            </article>
+
+            <article
+              class="work-row open-project"
+              data-category="ai-data"
+              data-project="expense-analyzer"
+              tabindex="0"
+              role="button"
+              aria-label="Open project details for Smart Expense Analyzer"
+            >
+              <h3 class="work-row-title scramble-title">Smart Expense Analyzer</h3>
+              <span class="work-row-role">ML Categorization &amp; Analytics UI</span>
+              <span class="work-row-year">2026</span>
+            </article>
+
+            <article
+              class="work-row open-project"
+              data-category="ai-data"
+              data-project="diabetes-app"
+              tabindex="0"
+              role="button"
+              aria-label="Open project details for Diabetes Prediction Application"
+            >
+              <h3 class="work-row-title scramble-title">Diabetes Prediction Application</h3>
+              <span class="work-row-role">Classification &amp; Clinical UI</span>
+              <span class="work-row-year">2026</span>
+            </article>
+
+            <article
+              class="work-row open-project"
+              data-category="fullstack"
+              data-project="nav-monitor"
+              tabindex="0"
+              role="button"
+              aria-label="Open project details for Mutual Fund NAV Monitor"
+            >
+              <h3 class="work-row-title scramble-title">Mutual Fund NAV Monitor</h3>
+              <span class="work-row-role">REST API, PostgreSQL &amp; Alerts</span>
+              <span class="work-row-year">2025</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE, EDUCATION & CREDENTIALS -->
+    <section class="ledger-section" id="experience" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-eyebrow-row">
+          <h2 id="experience-heading" class="eyebrow">Experience &amp; Education</h2>
+          <span class="eyebrow-mono">Ledger</span>
+        </div>
+
+        <div class="ledger-list">
+          <div class="ledger-item">
+            <div class="ledger-org">
+              <h3>BrightHub Pvt. Ltd.</h3>
+              <p class="ledger-detail">Dataset preprocessing, model validation, structured debugging, and Git workflows with Python, SQL, and Scikit-learn.</p>
+            </div>
+            <div class="ledger-role">Data Science Intern</div>
+            <div class="ledger-period">Jun &ndash; Jul 2026</div>
+          </div>
+
+          <div class="ledger-item">
+            <div class="ledger-org">
+              <h3>Zeetron Networks Pvt. Ltd.</h3>
+              <p class="ledger-detail">Validated 5,000+ customer records in Python and SQL, automated preparation scripts (~30% effort saved), and built 15+ Power BI reports.</p>
+            </div>
+            <div class="ledger-role">Research Engineer Intern</div>
+            <div class="ledger-period">Jun &ndash; Jul 2025</div>
+          </div>
+
+          <div class="ledger-item">
+            <div class="ledger-org">
+              <h3>PIET, Jaipur</h3>
+              <p class="ledger-detail">Coursework in Software Engineering, Database Management Systems, Data Structures &amp; Algorithms, OOP, and Applied Statistics.</p>
+            </div>
+            <div class="ledger-role">B.Tech AI &amp; Data Science (CGPA 8.0 / 10)</div>
+            <div class="ledger-period">2023 &ndash; 2027</div>
+          </div>
+        </div>
+
+        <!-- 2-Column Certifications & Core Stack -->
+        <div class="credentials-grid">
+          <div class="credentials-col">
+            <h3 class="eyebrow">Certifications</h3>
+            <ul class="credential-list">
+              <li>Microsoft Certified: Fabric Data Engineer Associate</li>
+              <li>Google Cloud Digital Leader</li>
+              <li>DBMS &mdash; IIT Madras (NPTEL)</li>
+              <li>HackerRank SQL Silver Badge</li>
+              <li>Prompt Engineering &mdash; upGrad</li>
+            </ul>
+          </div>
+
+          <div class="credentials-col">
+            <h3 class="eyebrow">Core Stack</h3>
+            <dl class="stack-list">
+              <div class="stack-row">
+                <dt>Languages</dt>
+                <dd>Python, SQL, C++</dd>
+              </div>
+              <div class="stack-row">
+                <dt>Web</dt>
+                <dd>HTML5, CSS3, JavaScript, React</dd>
+              </div>
+              <div class="stack-row">
+                <dt>Data &amp; ML</dt>
+                <dd>Pandas, Scikit-learn, Power BI, Streamlit</dd>
+              </div>
+              <div class="stack-row">
+                <dt>Tooling</dt>
+                <dd>Git, GitHub, Postman, Figma</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CURVED CHARCOAL FOOTER -->
+  <div class="footer-curve" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+      <path d="M0,110 C360,0 1080,0 1440,110 L1440,110 L0,110 Z" fill="#1C1D20"></path>
+    </svg>
+  </div>
+
+  <footer class="site-footer" id="contact" aria-labelledby="footer-heading">
+    <div class="container">
+      <div class="footer-hero-row">
+        <h2 id="footer-heading" class="footer-headline">
+          Let&rsquo;s work<br>together
+        </h2>
+      </div>
+
+      <div class="footer-divider-cta">
+        <span class="footer-hairline" aria-hidden="true"></span>
+        <a href="mailto:devansh.gupta176@gmail.com" class="circle-btn circle-btn-cobalt magnetic-btn footer-cta-btn">
+          Get in touch
+        </a>
+      </div>
+
+      <div class="footer-chips">
+        <a href="mailto:devansh.gupta176@gmail.com" class="footer-chip">devansh.gupta176@gmail.com</a>
+        <button type="button" id="copy-email-btn" class="footer-chip footer-chip-btn">Copy email</button>
+        <a href="tel:+917372976210" class="footer-chip">+91-7372976210</a>
+      </div>
+
+      <div class="footer-meta-bar">
+        <div class="meta-group">
+          <span class="meta-label">Version</span>
+          <span class="meta-value">2026 &copy; Edition</span>
+        </div>
+
+        <div class="meta-group">
+          <span class="meta-label">Jaipur Local Time</span>
+          <span id="ist-clock" class="meta-value meta-mono">--:-- IST</span>
+        </div>
+
+        <div class="meta-group meta-group-links">
+          <span class="meta-label">Socials</span>
+          <div class="meta-links">
+            <a href="https://github.com/dev878" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://linkedin.com/in/devansh-gupta-323a2b278" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="assets/Devansh_Gupta_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT CASE STUDY DRAWER -->
+  <div id="project-drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside
+    id="project-drawer"
+    class="project-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-project-title"
+    aria-hidden="true"
+  >
+    <div class="project-drawer-head">
+      <div class="project-drawer-titles">
+        <span id="drawer-project-meta" class="drawer-project-meta">PROJECT · 2026</span>
+        <h2 id="drawer-project-title" class="drawer-project-title">Project Title</h2>
+      </div>
+      <button type="button" id="drawer-project-close" class="drawer-close-btn drawer-close-btn-light magnetic-btn" aria-label="Close project details">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="drawer-project-body" class="project-drawer-body"></div>
+
+    <div class="project-drawer-foot">
+      <a
+        id="drawer-project-github"
+        href="https://github.com/dev878"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="drawer-github-btn"
+      >
+        View Repository
+        <span aria-hidden="true">&#8599;</span>
+      </a>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
