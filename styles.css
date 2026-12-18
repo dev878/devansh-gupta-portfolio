@@ -1247,50 +1247,74 @@ button {
   border-top: 1px solid var(--hairline);
 }
 
+.resume-drawer-intro {
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+}
+
 .resume-option-list {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--hairline);
+  gap: 0.875rem;
 }
 
 .resume-option-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 1.25rem 0;
-  border-bottom: 1px solid var(--hairline);
-  transition: padding-left 0.25s var(--ease-out);
+  gap: 1.25rem;
+  padding: 1.125rem 1.25rem;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background: var(--surface);
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s var(--ease-out);
 }
 
 .resume-option-link:hover {
-  padding-left: 0.5rem;
+  border-color: var(--cobalt);
+  background: var(--surface-subtle);
+  transform: translateY(-1px);
 }
 
 .resume-option-info {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+  min-width: 0;
 }
 
 .resume-option-title {
   font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: 500;
+  font-size: 1.0625rem;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--ink);
 }
 
 .resume-option-sub {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
   color: var(--ink-muted);
 }
 
 .resume-option-arrow {
+  flex-shrink: 0;
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--cobalt);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--surface-subtle);
+  color: var(--ink);
   white-space: nowrap;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.resume-option-link:hover .resume-option-arrow {
+  background: var(--cobalt);
+  border-color: var(--cobalt);
+  color: #FFFFFF;
 }
 
 .project-drawer-foot {

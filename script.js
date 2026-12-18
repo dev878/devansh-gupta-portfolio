@@ -515,6 +515,9 @@
   const projectMetaEl = document.getElementById('drawer-project-meta');
   const projectBodyEl = document.getElementById('drawer-project-body');
   const projectGithubEl = document.getElementById('drawer-project-github');
+  const projectFootEl = projectGithubEl
+    ? projectGithubEl.closest('.project-drawer-foot')
+    : null;
 
   function isSafeExternalUrl(rawUrl) {
     try {
@@ -566,22 +569,22 @@
   const RESUME_OPTIONS = [
     {
       role: 'Data Scientist',
-      focus: 'Scikit-learn, Supervised/Unsupervised ML, TF-IDF, Anomaly Detection, Streamlit',
+      focus: 'ML Modeling · NLP · Predictive Analytics',
       href: 'assets/Devansh_Gupta_Data_Scientist_2027.pdf'
     },
     {
       role: 'Data Engineer',
-      focus: 'Python, SQL, ETL Pipelines, 3NF Modeling, Microsoft Fabric, AWS S3',
+      focus: 'ETL Pipelines · SQL · Fabric & AWS S3',
       href: 'assets/Devansh_Gupta_Data_Engineer_2027.pdf'
     },
     {
-      role: 'Software Engineer (Backend & Frontend)',
-      focus: 'Python, C++, JavaScript, React, REST APIs, PostgreSQL, Postman',
+      role: 'Software Engineer',
+      focus: 'Backend & Frontend · REST APIs · React',
       href: 'assets/Devansh_Gupta_Software_Engineer_2027.pdf'
     },
     {
       role: 'Combined (DE · DS · SDE)',
-      focus: 'Versatile multi-track resume across Data, AI & Software Engineering',
+      focus: 'All-in-one overview across Data, AI & Engineering',
       href: 'assets/Devansh_Gupta_DE_DS_SDE_Resume.pdf'
     }
   ];
@@ -605,12 +608,16 @@
     if (projectGithubEl) {
       projectGithubEl.hidden = true;
     }
+    if (projectFootEl) {
+      projectFootEl.hidden = true;
+    }
 
     if (projectBodyEl) {
       projectBodyEl.replaceChildren();
 
       const intro = document.createElement('p');
-      intro.textContent = 'Choose the tailored one-page resume aligned to the role you are hiring for:';
+      intro.className = 'resume-drawer-intro';
+      intro.textContent = 'Select the tailored one-page resume matching the role you are hiring for:';
       projectBodyEl.appendChild(intro);
 
       const list = document.createElement('div');
@@ -628,11 +635,11 @@
         const info = document.createElement('div');
         info.className = 'resume-option-info';
 
-        const title = document.createElement('span');
+        const title = document.createElement('div');
         title.className = 'resume-option-title';
         title.textContent = item.role;
 
-        const sub = document.createElement('span');
+        const sub = document.createElement('div');
         sub.className = 'resume-option-sub';
         sub.textContent = item.focus;
 
@@ -689,6 +696,9 @@
         ? project.github
         : 'https://github.com/dev878';
       projectGithubEl.setAttribute('href', safeHref);
+    }
+    if (projectFootEl) {
+      projectFootEl.hidden = false;
     }
     renderProjectBody(project);
 
