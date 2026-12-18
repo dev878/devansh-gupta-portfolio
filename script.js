@@ -455,16 +455,16 @@
   const PROJECT_DATA = {
     'blood-donor': {
       title: 'AI Blood Donor Platform',
-      meta: 'React, JavaScript, PostgreSQL (Supabase), Postman',
+      meta: 'PostgreSQL (Supabase), SQL Constraints, React, Postman',
       github: 'https://github.com/dev878/blood_bank',
       problem:
-        'Urgent blood donor discovery and registration often break down when forms are cluttered, lack timely eligibility validation, or store unnormalized records.',
+        'Urgent blood donor discovery and inventory matching break down when donor records are unnormalized or lack strict eligibility validation.',
       flow:
-        'Blood-Group & Location Filter -> Donor Registration Form -> Eligibility & Contact Validation -> Supabase PostgreSQL Persistence & Match Confirmation.',
+        'Donor Profile Schema -> Eligibility & Cooldown Rules -> PostgreSQL Matching Queries -> Verified Donor Lookup.',
       decisions: [
-        'Modeled normalized PostgreSQL tables in Supabase for donor profiles, blood groups, and recipient matching.',
-        'Built responsive React workflows with client-side validation feedback for email, phone format, and donation cooldown rules.',
-        'Verified RESTful API requests, status codes, and JSON payloads end-to-end with Postman prior to UI integration.'
+        'Modeled normalized PostgreSQL tables in Supabase with primary/foreign keys across donor profiles, blood groups, and requests.',
+        'Enforced strict eligibility validation (contact formatting and donation cooldown constraints) to protect data integrity.',
+        'Built a lightweight React interface and verified RESTful database queries end-to-end with Postman.'
       ]
     },
     'expense-analyzer': {
