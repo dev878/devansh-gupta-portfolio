@@ -563,6 +563,109 @@
     });
   }
 
+  const RESUME_OPTIONS = [
+    {
+      role: 'Data Scientist',
+      focus: 'Scikit-learn, Supervised/Unsupervised ML, TF-IDF, Anomaly Detection, Streamlit',
+      href: 'assets/Devansh_Gupta_Data_Scientist_2027.pdf'
+    },
+    {
+      role: 'Data Engineer',
+      focus: 'Python, SQL, ETL Pipelines, 3NF Modeling, Microsoft Fabric, AWS S3',
+      href: 'assets/Devansh_Gupta_Data_Engineer_2027.pdf'
+    },
+    {
+      role: 'Software Engineer (Backend & Frontend)',
+      focus: 'Python, C++, JavaScript, React, REST APIs, PostgreSQL, Postman',
+      href: 'assets/Devansh_Gupta_Software_Engineer_2027.pdf'
+    },
+    {
+      role: 'Combined (DE · DS · SDE)',
+      focus: 'Versatile multi-track resume across Data, AI & Software Engineering',
+      href: 'assets/Devansh_Gupta_DE_DS_SDE_Resume.pdf'
+    }
+  ];
+
+  const ALLOWED_PDF_PATHS = new Set(RESUME_OPTIONS.map((item) => item.href));
+
+  function openResumeDrawer(trigger) {
+    if (!projectDrawer) return;
+    if (isNavOpen) closeNavDrawer(false);
+    hideViewCursorGlobal();
+
+    lastProjectTrigger =
+      trigger instanceof HTMLElement
+        ? trigger
+        : document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
+
+    if (projectTitleEl) projectTitleEl.textContent = 'Resumes by Role';
+    if (projectMetaEl) projectMetaEl.textContent = 'SELECT TARGET TRACK · A4 PDF';
+    if (projectGithubEl) {
+      projectGithubEl.hidden = true;
+    }
+
+    if (projectBodyEl) {
+      projectBodyEl.replaceChildren();
+
+      const intro = document.createElement('p');
+      intro.textContent = 'Choose the tailored one-page resume aligned to the role you are hiring for:';
+      projectBodyEl.appendChild(intro);
+
+      const list = document.createElement('div');
+      list.className = 'resume-option-list';
+
+      RESUME_OPTIONS.forEach((item) => {
+        if (!ALLOWED_PDF_PATHS.has(item.href)) return;
+
+        const link = document.createElement('a');
+        link.className = 'resume-option-link';
+        link.setAttribute('href', item.href);
+        link.setAttribute('target', '_blank');
+        link.setAttribute('rel', 'noopener noreferrer');
+
+        const info = document.createElement('div');
+        info.className = 'resume-option-info';
+
+        const title = document.createElement('span');
+        title.className = 'resume-option-title';
+        title.textContent = item.role;
+
+        const sub = document.createElement('span');
+        sub.className = 'resume-option-sub';
+        sub.textContent = item.focus;
+
+        info.appendChild(title);
+        info.appendChild(sub);
+
+        const arrow = document.createElement('span');
+        arrow.className = 'resume-option-arrow';
+        arrow.textContent = 'Open PDF \u2197';
+
+        link.appendChild(info);
+        link.appendChild(arrow);
+        list.appendChild(link);
+      });
+
+      projectBodyEl.appendChild(list);
+    }
+
+    isProjectOpen = true;
+    openDrawerElement(
+      projectDrawer,
+      projectBackdrop,
+      projectUsesHidden,
+      projectBackdropUsesHidden
+    );
+    syncBodyLock();
+
+    const focusTarget = projectClose || getFocusableElements(projectDrawer)[0];
+    if (focusTarget) {
+      window.requestAnimationFrame(() => focusTarget.focus({ preventScroll: true }));
+    }
+  }
+
   function openProjectDrawer(projectId, trigger) {
     if (!projectDrawer) return;
     const project = PROJECT_DATA[projectId];
@@ -581,6 +684,7 @@
     if (projectTitleEl) projectTitleEl.textContent = project.title;
     if (projectMetaEl) projectMetaEl.textContent = project.meta;
     if (projectGithubEl) {
+      projectGithubEl.hidden = false;
       const safeHref = isSafeExternalUrl(project.github)
         ? project.github
         : 'https://github.com/dev878';
@@ -640,6 +744,13 @@
         e.preventDefault();
         activate(e);
       }
+    });
+  });
+
+  document.querySelectorAll('.open-resumes').forEach((trigger) => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      openResumeDrawer(trigger);
     });
   });
 
