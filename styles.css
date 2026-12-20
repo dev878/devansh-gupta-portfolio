@@ -1318,6 +1318,25 @@ button {
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.drawer-live-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.875rem 1.75rem;
+  border-radius: 999px;
+  background: var(--cobalt);
+  color: #FFFFFF;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: background-color 0.25s ease;
+}
+
+.drawer-live-btn:hover {
+  background: var(--cobalt-hover);
 }
 
 .drawer-github-btn {

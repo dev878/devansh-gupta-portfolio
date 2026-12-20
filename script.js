@@ -454,17 +454,18 @@
   // =========================================================================
   const PROJECT_DATA = {
     'blood-donor': {
-      title: 'AI Blood Donor Platform',
-      meta: 'PostgreSQL (Supabase), SQL Constraints, React, Postman',
+      title: 'BloodBridge (AI Blood Donor Platform)',
+      meta: 'PostgreSQL, Node.js / Express Modular Monolith, React, Vite',
+      live: 'https://blood-bank-frontend-chi.vercel.app/',
       github: 'https://github.com/dev878/blood_bank',
       problem:
-        'Urgent blood donor discovery and inventory matching break down when donor records are unnormalized or lack strict eligibility validation.',
+        'Regional blood banks and hospitals lose critical turnaround time when donor eligibility, component shelf-life tracking, and cross-match reservations live in fragmented tools.',
       flow:
-        'Donor Profile Schema -> Eligibility & Cooldown Rules -> PostgreSQL Matching Queries -> Verified Donor Lookup.',
+        'Donor Screening & 56-Day Eligibility -> Component Collection (Whole Blood / PRBC / Platelets / FFP) & TTI Quarantine -> Transactional FIFO Reservation & Dispatch Traceability.',
       decisions: [
-        'Modeled normalized PostgreSQL tables in Supabase with primary/foreign keys across donor profiles, blood groups, and requests.',
-        'Enforced strict eligibility validation (contact formatting and donation cooldown constraints) to protect data integrity.',
-        'Built a lightweight React interface and verified RESTful database queries end-to-end with Postman.'
+        'Modeled a normalized PostgreSQL schema with checksum-tracked idempotent migrations (001–014) covering component shelf lives, wastage audits, and dispatch logs.',
+        'Enforced transactional row locks (FOR UPDATE) for FIFO unit reservation, overdue SLA guards, mandatory hemoglobin thresholds, and strict role-scoped access control.',
+        'Built an editorial three-portal clinical UI (Donor Hub with QR card, Hospital Live Stock Explorer, and Blood Bank Operations) deployed across Vercel and Render.'
       ]
     },
     'expense-analyzer': {
@@ -515,6 +516,7 @@
   const projectMetaEl = document.getElementById('drawer-project-meta');
   const projectBodyEl = document.getElementById('drawer-project-body');
   const projectGithubEl = document.getElementById('drawer-project-github');
+  const projectLiveEl = document.getElementById('drawer-project-live');
   const projectFootEl = projectGithubEl
     ? projectGithubEl.closest('.project-drawer-foot')
     : null;
@@ -685,6 +687,15 @@
     if (projectMetaEl) {
       projectMetaEl.hidden = false;
       projectMetaEl.textContent = project.meta;
+    }
+    if (projectLiveEl) {
+      if (project.live && isSafeExternalUrl(project.live)) {
+        projectLiveEl.hidden = false;
+        projectLiveEl.setAttribute('href', project.live);
+      } else {
+        projectLiveEl.hidden = true;
+        projectLiveEl.removeAttribute('href');
+      }
     }
     if (projectGithubEl) {
       projectGithubEl.hidden = false;
